@@ -12,6 +12,10 @@ export function parseNumbersGrid(input: string, numberSeparator = ' ') {
     .map(line => line.split(numberSeparator).map(n => parseInt(n)))
 }
 
+export function parseRegexLines(regex: RegExp, input: string) {
+  return input.split('\n').map(line => parseRegexLine(regex, line))
+}
+
 export function parseRegexLine(regex: RegExp, line: string) {
   return regex.exec(line)!.slice(1)
 }
@@ -172,4 +176,23 @@ export function rangesOverlap(
   [from2, to2]: [number, number]
 ) {
   return from1 <= to2 && from2 <= to1
+}
+
+export function permutations<T>(arr: T[]) {
+  var results = [],
+    l = arr.length,
+    used = Array(l), // Array of bools. Keeps track of used items
+    data = Array(l) // Stores items of the current permutation
+  ;(function backtracking(pos) {
+    if (pos == l) return results.push(data.slice())
+    for (var i = 0; i < l; ++i)
+      if (!used[i]) {
+        // Iterate unused items
+        used[i] = true // Mark item as used
+        data[pos] = arr[i] // Assign item at the current position
+        backtracking(pos + 1) // Recursive call
+        used[i] = false // Mark item as not used
+      }
+  })(0)
+  return results
 }
