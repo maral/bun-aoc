@@ -36,9 +36,9 @@ export function partOne({ graph, corners }: Input) {
     .map(n => findShortestPath(graph, corners[0], corners[n + 1]))
     .sort((a, b) => a.length - b.length)
 
-  const otherSidePath = findShortestPath(graph, paths[1][0], paths[2][0])
+  const oppositeSidePath = findShortestPath(graph, paths[1][0], paths[2][0])
   return midpoint(
-    findShortestPath(graph, midpoint(paths[0]), midpoint(otherSidePath))
+    findShortestPath(graph, midpoint(paths[0]), midpoint(oppositeSidePath))
   )
 }
 
