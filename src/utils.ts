@@ -12,16 +12,20 @@ export function parseNumbersGrid(input: string, numberSeparator = ' ') {
     .map(line => line.split(numberSeparator).map(n => parseInt(n)))
 }
 
-export function parseRegexLines(regex: RegExp, input: string) {
-  return input.split('\n').map(line => parseRegexLine(regex, line))
-}
-
 export function parseRegexLine(regex: RegExp, line: string) {
   return regex.exec(line)!.slice(1)
 }
 
+export function parseRegexLines(regex: RegExp, input: string) {
+  return input.split('\n').map(line => parseRegexLine(regex, line))
+}
+
 export function parseRegexNumberLine(regex: RegExp, line: string) {
   return parseRegexLine(regex, line).map(n => parseInt(n))
+}
+
+export function parseRegexNumberLines(regex: RegExp, input: string) {
+  return input.split('\n').map(line => parseRegexNumberLine(regex, line))
 }
 
 export function ints(input: string): number[] {
