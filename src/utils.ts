@@ -76,6 +76,13 @@ export const directionMap: Record<DirectionName, Coord> = {
   '^': [0, -1]
 }
 
+export const oppositeDirectionMap: Record<DirectionName, DirectionName> = {
+  '<': '>',
+  '>': '<',
+  v: '^',
+  '^': 'v'
+}
+
 const directions: Direction[] = [0, 1, 2, 3]
 const directionNames: DirectionName[] = ['>', 'v', '<', '^']
 const directions8: Direction8[] = [0, 1, 2, 3, 4, 5, 6, 7]
@@ -105,6 +112,15 @@ export function areDirectionsOpposite(a: Direction, b: Direction) {
 
 export function isDirectionVertical(d: Direction) {
   return d === 1 || d === 3
+}
+
+export function outOfBounds(map: string[][], position: Coord) {
+  return (
+    position[0] < 0 ||
+    position[0] >= map[0].length ||
+    position[1] < 0 ||
+    position[1] >= map.length
+  )
 }
 
 export function step(position: Coord, direction: Direction, steps = 1): Coord {
@@ -171,7 +187,7 @@ export function printMap<T>(
           )
           .join('')
       )
-      .join('\n')
+      .join('\n') + '\n'
   )
 }
 
