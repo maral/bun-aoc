@@ -165,6 +165,24 @@ export function coordsEqual(a: Coord, b: Coord) {
   return a[0] === b[0] && a[1] === b[1]
 }
 
+export function multiplyCoords(a: Coord, n: number): Coord {
+  return [a[0] * n, a[1] * n]
+}
+
+export function divideCoords(a: Coord, n: number): Coord {
+  return [a[0] / n, a[1] / n]
+}
+
+
+export function addCoords(a: Coord, b: Coord): Coord {
+  return [a[0] + b[0], a[1] + b[1]]
+}
+
+export function subtractCoords(a: Coord, b: Coord): Coord {
+  return [a[0] - b[0], a[1] - b[1]]
+}
+
+
 export function cloneMap<T>(map: T[][]) {
   return map.map(line => [...line])
 }
