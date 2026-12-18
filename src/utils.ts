@@ -123,6 +123,10 @@ export function outOfBounds(map: string[][], position: Coord) {
   )
 }
 
+export function at(map: string[][], position: Coord) {
+  return outOfBounds(map, position) ? undefined : map[position[1]][position[0]]
+}
+
 export function step(position: Coord, direction: Direction, steps = 1): Coord {
   return [
     position[0] + directionArray[direction][0] * steps,
