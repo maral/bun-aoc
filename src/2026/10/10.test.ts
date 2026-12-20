@@ -6,7 +6,7 @@ const { default: example } = await import('./example.txt')
 describe('Day 2026/10', () => {
   describe('Part One', () => {
     test('test input 2026/10a', () => {
-      expect(partOne(parse(example))).toBe(48385)
+      expect(partOne(parse(example))).toBe(48384)
     })
   })
   

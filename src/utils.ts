@@ -114,7 +114,7 @@ export function isDirectionVertical(d: Direction) {
   return d === 1 || d === 3
 }
 
-export function outOfBounds(map: string[][], position: Coord) {
+export function outOfBounds<T>(map: T[][], position: Coord) {
   return (
     position[0] < 0 ||
     position[0] >= map[0].length ||
@@ -123,7 +123,7 @@ export function outOfBounds(map: string[][], position: Coord) {
   )
 }
 
-export function at(map: string[][], position: Coord) {
+export function at<T>(map: T[][], position: Coord) {
   return outOfBounds(map, position) ? undefined : map[position[1]][position[0]]
 }
 
