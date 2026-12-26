@@ -66,7 +66,11 @@ export const directionArray: Coord[] = [
   [1, 0],
   [0, 1],
   [-1, 0],
-  [0, -1]
+  [0, -1],
+  [-1, -1],
+  [1, -1],
+  [1, 1],
+  [-1, 1]
 ]
 
 export const directionMap: Record<DirectionName, Coord> = {
@@ -127,7 +131,7 @@ export function at<T>(map: T[][], position: Coord) {
   return outOfBounds(map, position) ? undefined : map[position[1]][position[0]]
 }
 
-export function step(position: Coord, direction: Direction, steps = 1): Coord {
+export function step(position: Coord, direction: Direction8, steps = 1): Coord {
   return [
     position[0] + directionArray[direction][0] * steps,
     position[1] + directionArray[direction][1] * steps
@@ -177,7 +181,6 @@ export function divideCoords(a: Coord, n: number): Coord {
   return [a[0] / n, a[1] / n]
 }
 
-
 export function addCoords(a: Coord, b: Coord): Coord {
   return [a[0] + b[0], a[1] + b[1]]
 }
@@ -185,7 +188,6 @@ export function addCoords(a: Coord, b: Coord): Coord {
 export function subtractCoords(a: Coord, b: Coord): Coord {
   return [a[0] - b[0], a[1] - b[1]]
 }
-
 
 export function cloneMap<T>(map: T[][]) {
   return map.map(line => [...line])
